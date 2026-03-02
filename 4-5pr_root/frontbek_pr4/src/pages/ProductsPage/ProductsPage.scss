@@ -1,0 +1,100 @@
+$bg: #0b0f19;
+$panel: rgba(255,255,255,0.03);
+$border: rgba(255,255,255,0.10);
+$text: #e7eaf3;
+$primary: rgba(99,102,241,0.55);
+$primaryBg: rgba(99,102,241,0.18);
+$danger: rgba(239,68,68,0.45);
+$dangerBg: rgba(239,68,68,0.12);
+
+.page {
+  min-height: 100vh;
+  background: $bg;
+  color: $text;
+  font-family: system-ui;
+  padding: 40px;
+}
+
+.title {
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+
+.btn {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid $border;
+  background: transparent;
+  color: $text;
+  cursor: pointer;
+  margin-right: 8px;
+
+  &--primary {
+    background: $primaryBg;
+    border: 1px solid $primary;
+  }
+
+  &--danger {
+    background: $dangerBg;
+    border: 1px solid $danger;
+  }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card {
+  border: 1px solid $border;
+  border-radius: 12px;
+  padding: 16px;
+  background: $panel;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card__name {
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.card__price {
+  color: #a5b4fc;
+}
+
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal {
+  width: 100%;
+  max-width: 420px;
+  background: #0f1526;
+  border: 1px solid $border;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid $border;
+  background: rgba(255,255,255,0.05);
+  color: $text;
+  margin-bottom: 10px;
+}
