@@ -58,7 +58,7 @@ export default function ProductsPage() {
   return (
     <div className="page">
       <h1>Tech Store</h1>
-      <button onClick={() => setModalOpen(true)}>+ Добавить товар</button>
+      <button className="btn btn--add" onClick={() => setModalOpen(true)}>+ Добавить товар</button>
 
       {loading
         ? <div>Загрузка...</div>
