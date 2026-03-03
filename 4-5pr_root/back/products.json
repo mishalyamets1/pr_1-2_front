@@ -1,0 +1,102 @@
+[
+  {
+    "id": "X6ABQF",
+    "name": "iPhone 15",
+    "category": "Смартфоны",
+    "description": "128GB",
+    "price": 999,
+    "stock": 5,
+    "rating": 4.8,
+    "image": "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=400&q=80"
+  },
+  {
+    "id": "Bl2BO6",
+    "name": "Samsung S24",
+    "category": "Смартфоны",
+    "description": "256GB",
+    "price": 899,
+    "stock": 7,
+    "rating": 4.7,
+    "image": "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=400&q=80"
+  },
+  {
+    "id": "IglxQK",
+    "name": "MacBook Air M3",
+    "category": "Ноутбуки",
+    "description": "13 inch",
+    "price": 1299,
+    "stock": 3,
+    "rating": 4.9,
+    "image": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&q=80"
+  },
+  {
+    "id": "YTaN2Y",
+    "name": "Lenovo Legion 5",
+    "category": "Ноутбуки",
+    "description": "RTX",
+    "price": 1499,
+    "stock": 4,
+    "rating": 4.6,
+    "image": "https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=400&q=80"
+  },
+  {
+    "id": "3_fNTn",
+    "name": "iPad Pro",
+    "category": "Планшеты",
+    "description": "11 inch",
+    "price": 1099,
+    "stock": 6,
+    "rating": 4.8,
+    "image": "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=400&q=80"
+  },
+  {
+    "id": "gYKlDC",
+    "name": "AirPods Pro",
+    "category": "Аксессуары",
+    "description": "ANC",
+    "price": 249,
+    "stock": 12,
+    "rating": 4.5,
+    "image": "https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=400&q=80"
+  },
+  {
+    "id": "YbzZuA",
+    "name": "Apple Watch",
+    "category": "Аксессуары",
+    "description": "Series 9",
+    "price": 399,
+    "stock": 9,
+    "rating": 4.6,
+    "image": "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=400&q=80"
+  },
+  {
+    "id": "lPsnLj",
+    "name": "Sony XM5",
+    "category": "Наушники",
+    "description": "Wireless",
+    "price": 349,
+    "stock": 8,
+    "rating": 4.9,
+    "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80"
+  },
+  {
+    "id": "v6GGvW",
+    "name": "PlayStation 5",
+    "category": "Консоли",
+    "description": "1TB",
+    "price": 599,
+    "stock": 2,
+    "rating": 4.9,
+    "image": "https://avatars.mds.yandex.net/get-mpic/17640514/2a000001994d5e4ebf03f06cef687dc9a37d/orig"
+  },
+  {
+    "id": "qy5cX9",
+    "name": "Xbox Series X",
+    "category": "Консоли",
+    "description": "1TB",
+    "price": 549,
+    "stock": 3,
+    "rating": 4.8,
+    "image": "https://images.unsplash.com/photo-1621259182978-fbf93132d53d?w=400&q=80"
+  }
+]

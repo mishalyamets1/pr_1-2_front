@@ -1,6 +1,8 @@
 const express = require("express");
 const cors = require("cors");
 const { nanoid } = require("nanoid");
+const fs = require("fs");
+const path = require("path");
 const swaggerJsdoc = require("swagger-jsdoc");
 const swaggerUi = require("swagger-ui-express");
 
@@ -329,19 +331,16 @@ app.delete("/api/users/:id", (req, res) => {
 });
 
 
-// 10+ товаров
-let products = [
-  { id: nanoid(6), name: "iPhone 15", category: "Смартфоны", description: "128GB", price: 999, stock: 5, rating: 4.8, image: "" },
-  { id: nanoid(6), name: "Samsung S24", category: "Смартфоны", description: "256GB", price: 899, stock: 7, rating: 4.7, image: "" },
-  { id: nanoid(6), name: "MacBook Air M3", category: "Ноутбуки", description: "13 inch", price: 1299, stock: 3, rating: 4.9, image: ""},
-  { id: nanoid(6), name: "Lenovo Legion 5", category: "Ноутбуки", description: "RTX", price: 1499, stock: 4, rating: 4.6, image: "" },
-  { id: nanoid(6), name: "iPad Pro", category: "Планшеты", description: "11 inch", price: 1099, stock: 6, rating: 4.8, image: "" },
-  { id: nanoid(6), name: "AirPods Pro", category: "Аксессуары", description: "ANC", price: 249, stock: 12, rating: 4.5, image: "" },
-  { id: nanoid(6), name: "Apple Watch", category: "Аксессуары", description: "Series 9", price: 399, stock: 9, rating: 4.6, image: ""},
-  { id: nanoid(6), name: "Sony XM5", category: "Наушники", description: "Wireless", price: 349, stock: 8, rating: 4.9, image: "" },
-  { id: nanoid(6), name: "PlayStation 5", category: "Консоли", description: "1TB", price: 599, stock: 2, rating: 4.9, image: "" },
-  { id: nanoid(6), name: "Xbox Series X", category: "Консоли", description: "1TB", price: 549, stock: 3, rating: 4.8, image: "" }
-];
+// Товары — загружаем из файла и сохраняем при изменениях
+const PRODUCTS_FILE = path.join(__dirname, "products.json");
+
+let products = fs.existsSync(PRODUCTS_FILE)
+  ? JSON.parse(fs.readFileSync(PRODUCTS_FILE, "utf-8"))
+  : [];
+
+function saveProducts() {
+  fs.writeFileSync(PRODUCTS_FILE, JSON.stringify(products, null, 2), "utf-8");
+}
 
 function findProductOr404(id, res) {
   const product = products.find(p => p.id === id);
@@ -372,6 +371,7 @@ app.post("/api/products", (req, res) => {
   };
 
   products.push(newProduct);
+  saveProducts();
   res.status(201).json(newProduct);
 });
 
@@ -393,6 +393,7 @@ app.patch("/api/products/:id", (req, res) => {
   if (!product) return;
 
   Object.assign(product, req.body);
+  saveProducts();
   res.json(product);
 });
 
@@ -402,6 +403,7 @@ app.delete("/api/products/:id", (req, res) => {
   if (!exists) return res.status(404).json({ error: "Product not found" });
 
   products = products.filter(p => p.id !== req.params.id);
+  saveProducts();
   res.status(204).send();
 });
 
